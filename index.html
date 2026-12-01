@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="fr" data-ui-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom Consulting — Coaching en leadership, Agile, IA &amp; culture inclusive</title>
+<meta name="description" content="Bloom Consulting : coaching en leadership certifié ICF, formations Agile, IA générative et culture inclusive. En ligne, sur site ou hybride, en français et en anglais.">
+<meta property="og:title" content="Bloom Consulting">
+<meta property="og:description" content="Coaching en leadership, Agile, IA générative et culture inclusive — Leadership coaching, Agile, Generative AI and inclusive culture.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ffd700'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23222'%3Eb%3C/text%3E%3C/svg%3E">
+<style>
+/* =========================================================
+   Bloom Consulting — site statique (HTML + CSS + un peu de JS)
+   Couleurs reprises du site WordPress d'origine.
+   ========================================================= */
+:root{
+  --text:#333;
+  --text-soft:#5a5a5a;
+  --accent:#cc3366;      /* rose des liens du menu */
+  --accent-dark:#a8274f;
+  --yellow:#ffd700;      /* jaune des boutons */
+  --yellow-dark:#f0c400;
+  --bg:#fff;
+  --bg-soft:#faf7f5;
+  --line:#ece7e3;
+  --radius:14px;
+  --shadow:0 2px 6px rgba(0,0,0,.05),0 10px 28px rgba(0,0,0,.07);
+  --max:1120px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.2;font-weight:600;margin:0 0 .6em;color:#262626}
+h1{font-size:clamp(2rem,4.5vw,3rem);font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.01em}
+h3{font-size:1.3rem}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* ---------- Affichage d'une seule langue à la fois ---------- */
+[data-ui-lang="fr"] [data-lang="en"],
+[data-ui-lang="en"] [data-lang="fr"]{display:none !important}
+
+/* ---------- En-tête ---------- */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;gap:24px;min-height:68px}
+.logo{display:inline-flex;flex-direction:column;align-items:flex-end;text-decoration:none;color:#1d1d1d;line-height:1}
+.logo-word{font-size:1.9rem;font-weight:700;letter-spacing:-.03em}
+.logo-word span{color:#f2b705}
+.logo-sub{font-size:.5rem;letter-spacing:.18em;font-weight:600;color:#555;margin-top:2px}
+.main-nav{margin-left:auto;display:flex;align-items:center;gap:26px}
+.main-nav a{color:var(--accent);text-decoration:none;font-size:.98rem;white-space:nowrap}
+.main-nav a:hover{color:var(--accent-dark);text-decoration:underline;text-underline-offset:4px}
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff}
+.lang-switch button{font:inherit;font-size:.85rem;font-weight:600;border:0;background:transparent;color:#666;padding:5px 12px;border-radius:999px;cursor:pointer}
+.lang-switch button[aria-pressed="true"]{background:var(--yellow);color:#111}
+.lang-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-block;font-weight:600;text-decoration:none;border-radius:8px;padding:12px 22px;transition:background .15s,transform .15s,box-shadow .15s}
+.btn-yellow{background:var(--yellow);color:#111}
+.btn-yellow:hover{background:var(--yellow-dark);transform:translateY(-1px);box-shadow:0 6px 16px rgba(240,196,0,.35)}
+.btn-outline{border:1.5px solid #222;color:#222;background:#fff;border-radius:999px}
+.btn-outline:hover{background:#222;color:#fff}
+.btn-small{padding:9px 18px;font-size:.88rem;text-transform:uppercase;letter-spacing:.03em;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Héros ---------- */
+.hero{padding:72px 0 56px;background:
+  radial-gradient(900px 380px at 85% -10%,rgba(255,215,0,.16),transparent 60%),
+  radial-gradient(700px 360px at -5% 110%,rgba(204,51,102,.08),transparent 60%)}
+.hero h1{max-width:820px}
+.hero .eyebrow{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.hero p{font-size:1.1rem;color:var(--text-soft);max-width:760px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+
+/* ---------- Cartes programmes ---------- */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:8px 0 72px}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px 24px;display:flex;flex-direction:column;border-top:4px solid var(--yellow)}
+.card h3{font-size:1.35rem}
+.card p{color:var(--text-soft);flex:1}
+.card .btn{align-self:flex-start;margin-top:6px}
+
+/* ---------- Sections détaillées ---------- */
+.section{padding:76px 0;border-top:1px solid var(--line)}
+.section.alt{background:var(--bg-soft)}
+.section-head{max-width:760px;margin-bottom:34px}
+.section-head .kicker{font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;display:block}
+.section-head p{font-size:1.06rem;color:var(--text-soft)}
+.two-col{display:grid;grid-template-columns:1.35fr 1fr;gap:34px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px}
+.section.alt .panel{border-color:#ebe3dd}
+.panel h3{font-size:1.08rem;margin-bottom:.8em}
+.ticks,.numbered{margin:0;padding:0;list-style:none}
+.ticks li{position:relative;padding-left:26px;margin:0 0 9px}
+.ticks li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 3px rgba(255,215,0,.25)}
+.numbered{counter-reset:n}
+.numbered li{counter-increment:n;position:relative;padding:0 0 12px 44px;margin-bottom:6px}
+.numbered li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:#fff3b0;color:#6b5600;font-weight:700;font-size:.9rem;display:grid;place-items:center}
+.numbered li strong{display:block;color:#262626}
+.numbered li span.desc{color:var(--text-soft);font-size:.95rem}
+.facts{display:grid;gap:14px}
+.fact{display:flex;gap:12px}
+.fact b{min-width:96px;color:#262626}
+.fact span{color:var(--text-soft)}
+.badge{display:inline-block;background:#fdeaf1;color:var(--accent-dark);font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;margin-top:6px}
+.cols-2-list{columns:2;column-gap:28px}
+.cols-2-list li{break-inside:avoid}
+.track-title{font-size:.95rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:0 0 12px}
+
+/* ---------- Témoignages ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.quote{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 24px;margin:0;position:relative}
+.quote::before{content:"“";position:absolute;top:-6px;left:18px;font-size:4.2rem;line-height:1;color:var(--yellow);font-family:Georgia,serif}
+.quote p{font-style:italic;margin-top:18px}
+.quote footer{font-weight:600;color:#262626;font-size:.95rem}
+.quote:nth-child(4){grid-column:1/2}
+.logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:34px;margin-top:56px}
+.logos img{height:64px;width:auto;object-fit:contain;filter:grayscale(15%)}
+.logos-caption{text-align:center;color:#8a8a8a;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;margin-top:48px}
+
+/* ---------- À propos ---------- */
+.about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:34px}
+.about-name{font-size:1.45rem;margin-bottom:.2em}
+.about-role{color:var(--accent);font-weight:600;margin-bottom:1.2em}
+.stat-row{display:flex;flex-wrap:wrap;gap:16px;margin:26px 0 8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:130px;flex:1}
+.stat b{display:block;font-size:1.5rem;color:#262626}
+.stat span{font-size:.88rem;color:var(--text-soft)}
+
+/* ---------- Contact ---------- */
+.contact{background:#1f1d24;color:#eee;border-top:0}
+.contact h2{color:#fff}
+.contact .section-head p{color:#cfcfd6}
+.contact .kicker{color:var(--yellow) !important}
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:stretch}
+.contact-card{background:#2a2731;border-radius:var(--radius);padding:28px}
+.contact-card h3{color:#fff}
+.contact-card p{color:#cfcfd6}
+.email-line{font-size:1.15rem;font-weight:600;color:#fff;word-break:break-all;margin:14px 0 20px}
+.bonus{border:1.5px dashed rgba(255,215,0,.6)}
+.bonus .tag{display:inline-block;background:var(--yellow);color:#111;font-weight:700;font-size:.78rem;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{border:1px solid #4a4652;border-radius:999px;padding:5px 12px;font-size:.85rem;color:#ddd}
+
+/* ---------- Pied de page ---------- */
+.site-footer{background:#18161c;color:#9a97a3;font-size:.88rem;padding:26px 0}
+.site-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+.site-footer a{color:#c9c6d1}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1000px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .quotes{grid-template-columns:repeat(2,1fr)}
+  .quote:nth-child(4){grid-column:auto}
+}
+@media (max-width:820px){
+  .two-col,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .header-inner{flex-wrap:wrap;gap:6px 16px;padding-top:10px;padding-bottom:10px}
+  .main-nav{order:3;width:100%;margin-left:0;gap:20px;overflow-x:auto;padding-bottom:4px}
+  .lang-switch{margin-left:auto}
+  html{scroll-padding-top:110px}
+}
+@media (max-width:560px){
+  .cards,.quotes{grid-template-columns:1fr}
+  .cols-2-list{columns:1}
+  .hero{padding:48px 0 40px}
+  .section{padding:56px 0}
+  .fact{flex-direction:column;gap:2px}
+  .main-nav{gap:12px;justify-content:space-between}
+  .main-nav a{font-size:.88rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     COMMENT MODIFIER LE TEXTE
+     Chaque texte existe en deux versions côte à côte :
+       data-lang="fr"  → version française
+       data-lang="en"  → version anglaise
+     Modifiez les deux pour garder le site cohérent.
+     ========================================================= -->
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="Bloom Consulting">
+      <span class="logo-word">bl<span>oo</span>m</span>
+      <span class="logo-sub">CONSULTING</span>
+    </a>
+    <nav class="main-nav" aria-label="Menu">
+      <a href="#programmes"><span data-lang="fr">Programmes</span><span data-lang="en">Programs</span></a>
+      <a href="#temoignages"><span data-lang="fr">Témoignages</span><span data-lang="en">Testimonials</span></a>
+      <a href="#a-propos"><span data-lang="fr">À propos</span><span data-lang="en">About</span></a>
+      <a href="#contact"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Langue / Language">
+      <button type="button" data-set-lang="fr" aria-pressed="true" lang="fr">FR</button>
+      <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HÉROS ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><span data-lang="fr">Leadership · Agile · IA · Inclusion</span><span data-lang="en">Leadership · Agile · AI · Inclusion</span></span>
+      <h1>
+        <span data-lang="fr">Programmes de formation Bloom Consulting</span>
+        <span data-lang="en">Bloom Consulting Training Programs</span>
+      </h1>
+      <p data-lang="fr">Chez Bloom Consulting, nous associons développement du leadership, pratiques agiles, outils d’IA et intelligence émotionnelle pour aligner les personnes, les processus et la technologie — avec des résultats mesurables et durables.</p>
+      <p data-lang="en">At Bloom Consulting, we integrate leadership development, agile practices, AI-powered tools and emotional intelligence to align people, processes, and technology — delivering measurable, lasting results.</p>
+      <p data-lang="fr">Que vous pilotiez une transformation ou que vous investissiez dans votre propre développement, nos programmes concrets et pratiques produisent un impact immédiat et une performance durable.</p>
+      <p data-lang="en">Whether you’re leading organizational change or investing in your own growth, our practical, hands-on programs create immediate impact and long-term performance.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-yellow" href="#contact"><span data-lang="fr">Réserver une consultation gratuite</span><span data-lang="en">Book a Free Consultation</span></a>
+        <a class="btn btn-outline" href="#programmes"><span data-lang="fr">Découvrir les programmes</span><span data-lang="en">Explore the programs</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CARTES PROGRAMMES ================= -->
+  <div class="wrap" id="programmes">
+    <div class="cards">
+      <article class="card">
+        <h3><span data-lang="fr">Coaching en leadership</span><span data-lang="en">Leadership Coaching</span></h3>
+        <p data-lang="fr">Développez des leaders qui fidélisent les meilleurs talents, stimulent l’innovation et ancrent un succès durable.</p>
+        <p data-lang="en">Develop leaders who retain top talent, spark innovation, and drive lasting success.</p>
+        <a class="btn btn-yellow btn-small" href="#coaching"><span data-lang="fr">En savoir plus</span><span data-lang="en">Learn more</span></a>
+      </article>
+      <article class="card">
+        <h3><span data-lang="fr">Gestion de projet Agile</span><span data-lang="en">Agile Project Management</span></h3>
+        <p data-lang="fr">La méthode Agile améliore la transparence des processus, la collaboration et la rapidité de livraison.</p>
+        <p data-lang="en">Agile methodology improves process transparency, team collaboration, delivery speed.</p>
+        <a class="btn btn-yellow btn-small" href="#agile"><span data-lang="fr">En savoir plus</span><span data-lang="en">Learn more</span></a>
+      </article>
+      <article class="card">
+        <h3><span data-lang="fr">IA &amp; outils numériques</span><span data-lang="en">AI &amp; Digital Tools</span></h3>
+        <p data-lang="fr">Produisez des contenus de qualité, maîtrisez les risques de l’IA, intégrez l’IA et automatisez vos processus.</p>
+        <p data-lang="en">Produce high-quality content, manage AI risks, embed AI &amp; automate your processes.</p>
+        <a class="btn btn-yellow btn-small" href="#ia"><span data-lang="fr">En savoir plus</span><span data-lang="en">Learn more</span></a>
+      </article>
+      <article class="card">
+        <h3><span data-lang="fr">Culture inclusive</span><span data-lang="en">Inclusive Culture</span></h3>
+        <p data-lang="fr">Favorisez une culture inclusive qui libère l’innovation que seules des équipes diverses peuvent atteindre.</p>
+        <p data-lang="en">Foster an inclusive culture that unlocks the innovation only diverse teams can achieve.</p>
+        <a class="btn btn-yellow btn-small" href="#inclusion"><span data-lang="fr">En savoir plus</span><span data-lang="en">Learn more</span></a>
+      </article>
+    </div>
+  </div>
+
+  <!-- ================= COACHING ================= -->
+  <section class="section alt" id="coaching">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker"><span data-lang="fr">Programme 1</span><span data-lang="en">Program 1</span></span>
+        <h2><span data-lang="fr">Coaching en leadership</span><span data-lang="en">Leadership Coaching</span></h2>
+        <p data-lang="fr">Un coaching entièrement sur mesure pour les dirigeants, les personnes et les équipes — pour transformer les défis du quotidien professionnel en compétences durables. Pour tous les secteurs, et pour les organisations confrontées au turnover, à l’épuisement, à une baisse de motivation ou à un leadership inégal.</p>
+        <p data-lang="en">Fully customised coaching for leaders, individuals and teams — turning workplace challenges into lasting skills. For any sector, and for organisations facing turnover, burnout, low morale or inconsistent leadership.</p>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3><span data-lang="fr">Thèmes de coaching</span><span data-lang="en">Coaching topics</span></h3>
+          <ul class="ticks cols-2-list" data-lang="fr">
+            <li>Conflits et sécurité psychologique</li>
+            <li>Cohésion d’équipe en hybride ou à distance</li>
+            <li>Productivité</li>
+            <li>Recrutement et fidélisation</li>
+            <li>Intelligence émotionnelle</li>
+            <li>Équipes multigénérationnelles</li>
+            <li>Équilibre vie pro / vie perso</li>
+            <li>Confiance en soi et syndrome de l’imposteur</li>
+            <li>Culture inclusive</li>
+            <li>Conduite du changement</li>
+          </ul>
+          <ul class="ticks cols-2-list" data-lang="en">
+            <li>Conflict &amp; psychological safety</li>
+            <li>Team cohesion in hybrid or remote settings</li>
+            <li>Productivity</li>
+            <li>Recruiting &amp; retention</li>
+            <li>Emotional intelligence</li>
+            <li>Multigenerational teams</li>
+            <li>Work-life balance</li>
+            <li>Confidence &amp; imposter syndrome</li>
+            <li>Inclusive culture</li>
+            <li>Leading change</li>
+          </ul>
+        </div>
+        <div class="panel facts">
+          <div class="fact"><b><span data-lang="fr">Individuel</span><span data-lang="en">Individual</span></b>
+            <span data-lang="fr">En face-à-face. Séances intensives de 3 à 5 h, une fois par mois, sur 4 à 6 mois.</span>
+            <span data-lang="en">One-to-one. Intensive 3–5 hour sessions, monthly, over 4 to 6 months.</span></div>
+          <div class="fact"><b><span data-lang="fr">En groupe</span><span data-lang="en">Group</span></b>
+            <span data-lang="fr">Collaboratif, avec des exercices pratiques. Généralement d’une à quelques journées.</span>
+            <span data-lang="en">Collaborative, built around practical exercises. Typically one to a few days.</span></div>
+          <div class="fact"><b><span data-lang="fr">Cadre</span><span data-lang="en">Framework</span></b>
+            <span data-lang="fr">Objectifs, durée et fréquence définis ensemble dans un contrat de coaching.</span>
+            <span data-lang="en">Objectives, duration and frequency agreed together in a coaching contract.</span></div>
+          <div class="fact"><b>Format</b>
+            <span data-lang="fr">En ligne, sur site ou hybride.</span>
+            <span data-lang="en">Online, on-site or hybrid.</span></div>
+          <div><span class="badge"><span data-lang="fr">Coach accréditée ICF</span><span data-lang="en">ICF-accredited coach</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AGILE ================= -->
+  <section class="section" id="agile">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker"><span data-lang="fr">Programme 2</span><span data-lang="en">Program 2</span></span>
+        <h2><span data-lang="fr">Méthode Agile &amp; outils numériques</span><span data-lang="en">Agile Methodology &amp; Digital Tools</span></h2>
+        <p data-lang="fr">Une formation Agile et Lean qui couvre à la fois la méthode et les outils, pour que vos équipes livrent plus vite, avec moins de surprises et plus de confiance. Pour toutes les équipes : marketing, opérations, service client…</p>
+        <p data-lang="en">Agile and Lean training covering both the method and the tools, so your teams deliver faster, with fewer surprises and more confidence. For any team: marketing, operations, customer service…</p>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <p class="track-title"><span data-lang="fr">Parcours méthode — 9 modules</span><span data-lang="en">Methodology track — 9 modules</span></p>
+          <ol class="ticks cols-2-list" data-lang="fr">
+            <li>Introduction à l’Agile</li>
+            <li>Panorama des frameworks agiles</li>
+            <li>Les rôles Scrum</li>
+            <li>Les artefacts Scrum (backlogs)</li>
+            <li>Les événements Scrum</li>
+            <li>Les cérémonies agiles en pratique</li>
+            <li>Les outils des équipes agiles</li>
+            <li>Les indicateurs agiles</li>
+            <li>Pièges courants et facteurs de succès</li>
+          </ol>
+          <ol class="ticks cols-2-list" data-lang="en">
+            <li>Introduction to Agile</li>
+            <li>Agile frameworks overview</li>
+            <li>Scrum roles</li>
+            <li>Scrum artifacts (backlogs)</li>
+            <li>Scrum events</li>
+            <li>Agile ceremonies in action</li>
+            <li>Tools for Agile teams</li>
+            <li>Agile metrics</li>
+            <li>Common pitfalls &amp; success factors</li>
+          </ol>
+        </div>
+        <div class="panel">
+          <p class="track-title"><span data-lang="fr">Parcours outils numériques</span><span data-lang="en">Digital tools track</span></p>
+          <ul class="ticks" data-lang="fr">
+            <li>Recherche de l’outil agile adapté à vos besoins</li>
+            <li>Paramétrage pour l’équipe et mise en place de l’outil</li>
+            <li>Formation à l’outil</li>
+            <li>Accompagnement continu, sur la méthode comme sur l’outil</li>
+          </ul>
+          <ul class="ticks" data-lang="en">
+            <li>Finding the right Agile tool for your needs</li>
+            <li>Team setup and tool implementation</li>
+            <li>Tool training</li>
+            <li>Ongoing support on both the method and the tool</li>
+          </ul>
+          <p style="margin:18px 0 0;color:var(--text-soft)" data-lang="fr">Ateliers intensifs et modulaires, adaptés à votre niveau de maturité, mêlant principes, mises en situation réelles et suivi rapproché. En ligne, sur site ou hybride ; périmètre et calendrier définis avec vous.</p>
+          <p style="margin:18px 0 0;color:var(--text-soft)" data-lang="en">Intensive, modular workshops tailored to your maturity level, mixing core principles, real-world practice and close follow-up. Online, on-site or hybrid; scope and timeline agreed with you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= IA ================= -->
+  <section class="section alt" id="ia">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker"><span data-lang="fr">Programme 3</span><span data-lang="en">Program 3</span></span>
+        <h2><span data-lang="fr">Intelligence artificielle générative</span><span data-lang="en">Generative Artificial Intelligence</span></h2>
+        <p data-lang="fr">Comprendre concrètement le fonctionnement de l’IA — sans aucun prérequis informatique — pour gagner en productivité, en collaboration et en innovation.</p>
+        <p data-lang="en">Understand how AI works in practical terms — no IT background needed — to boost productivity, collaboration and innovation.</p>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <ol class="numbered" data-lang="fr">
+            <li><strong>Les fondamentaux de l’IA</strong><span class="desc">Ce qu’est l’IA, en langage simple : reconnaître des schémas, prédire, automatiser — et repérer où simplifier votre travail. Aucun code.</span></li>
+            <li><strong>Intégrer l’IA à la stratégie</strong><span class="desc">Identifier où l’IA apporte le plus de valeur, l’aligner sur vos objectifs et vos résultats, avec des études de cas.</span></li>
+            <li><strong>Gouvernance de l’IA</strong><span class="desc">Biais, confidentialité, conformité réglementaire, éthique et cadre d’adoption responsable.</span></li>
+            <li><strong>Outils d’IA et productivité (prompt engineering)</strong><span class="desc">Pratique : automatiser les tâches répétitives, générer du contenu, aider à la décision, rédiger des prompts efficaces.</span></li>
+          </ol>
+          <ol class="numbered" data-lang="en">
+            <li><strong>AI fundamentals</strong><span class="desc">What AI is, in everyday language: recognising patterns, making predictions, automating tasks — and spotting where to simplify your work. No coding.</span></li>
+            <li><strong>Integrating AI into business strategy</strong><span class="desc">Find where AI adds the most value and align it with your goals and measurable results, with case studies.</span></li>
+            <li><strong>AI governance</strong><span class="desc">Bias, privacy, regulatory compliance, ethics and frameworks for responsible adoption.</span></li>
+            <li><strong>AI tools for productivity (prompt engineering)</strong><span class="desc">Hands-on: automate repetitive tasks, generate content, support decisions and write effective prompts.</span></li>
+          </ol>
+        </div>
+        <div class="panel facts">
+          <div class="fact"><b><span data-lang="fr">Initiation</span><span data-lang="en">Intro</span></b>
+            <span data-lang="fr">Ateliers de découverte de 1 à 6 heures.</span>
+            <span data-lang="en">Introductory workshops of 1 to 6 hours.</span></div>
+          <div class="fact"><b><span data-lang="fr">Sur mesure</span><span data-lang="en">Tailored</span></b>
+            <span data-lang="fr">Formations personnalisées, tous niveaux, méthode et fréquence flexibles.</span>
+            <span data-lang="en">Customised training for all levels, flexible method and frequency.</span></div>
+          <div class="fact"><b><span data-lang="fr">Langues</span><span data-lang="en">Languages</span></b>
+            <span data-lang="fr">En français ou en anglais.</span>
+            <span data-lang="en">In English or French.</span></div>
+          <div class="fact"><b><span data-lang="fr">Résultat</span><span data-lang="en">Outcome</span></b>
+            <span data-lang="fr">Des réponses à vos questions clés et des actions concrètes pour vos priorités.</span>
+            <span data-lang="en">Answers to your key questions and concrete actions for your priorities.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CULTURE INCLUSIVE ================= -->
+  <section class="section" id="inclusion">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker"><span data-lang="fr">Programme 4</span><span data-lang="en">Program 4</span></span>
+        <h2><span data-lang="fr">Construire une culture inclusive</span><span data-lang="en">Build an Inclusive Culture</span></h2>
+        <p data-lang="fr">Un atelier d’empowerment des femmes pour développer la confiance en soi et l’affirmation de soi, et aider les équipes à lever les obstacles pour créer des opportunités plus équitables.</p>
+        <p data-lang="en">A women’s empowerment workshop to build confidence and self-advocacy, and help teams remove barriers and create more equitable opportunities.</p>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <ol class="numbered" data-lang="fr">
+            <li><strong>Assumer ses réussites</strong><span class="desc">Dépasser les croyances limitantes, gagner en confiance et en présence, savoir valoriser ses accomplissements.</span></li>
+            <li><strong>Développer son leadership personnel</strong><span class="desc">Comprendre son style, prendre l’initiative et décider, s’appuyer sur l’intelligence émotionnelle pour gagner la confiance.</span></li>
+            <li><strong>Obstacles &amp; pratiques inclusives de recrutement et de promotion</strong><span class="desc">Reconnaître les biais inconscients, lever les freins au développement des talents, favoriser des équipes inclusives.</span></li>
+          </ol>
+          <ol class="numbered" data-lang="en">
+            <li><strong>Own your achievements</strong><span class="desc">Overcome self-limiting beliefs, build confidence and presence, and articulate your accomplishments clearly.</span></li>
+            <li><strong>Develop personal leadership</strong><span class="desc">Understand your style, take initiative and make decisions, and use emotional intelligence to earn trust.</span></li>
+            <li><strong>Roadblocks &amp; inclusive hiring and promotion</strong><span class="desc">Recognise unconscious bias, remove barriers to talent growth and foster inclusive teams.</span></li>
+          </ol>
+        </div>
+        <div class="panel facts">
+          <div class="fact"><b><span data-lang="fr">Initiation</span><span data-lang="en">Intro</span></b>
+            <span data-lang="fr">Session flexible de 3 à 5 h, ouverte à tout nombre de participants.</span>
+            <span data-lang="en">Flexible 3–5 hour session, open to any number of participants.</span></div>
+          <div class="fact"><b><span data-lang="fr">Atelier</span><span data-lang="en">Workshop</span></b>
+            <span data-lang="fr">D’une à plusieurs journées selon les besoins de l’équipe.</span>
+            <span data-lang="en">From one to several days, depending on team needs.</span></div>
+          <div class="fact"><b><span data-lang="fr">Groupes</span><span data-lang="en">Groups</span></b>
+            <span data-lang="fr">6 à 20 personnes, pour une participation active et un suivi personnalisé.</span>
+            <span data-lang="en">6 to 20 people, for active engagement and personal attention.</span></div>
+          <div class="fact"><b>Format</b>
+            <span data-lang="fr">En ligne ou sur site, interactif : exercices, cas réels, échanges.</span>
+            <span data-lang="en">Online or on-site, interactive: exercises, real cases, discussion.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TÉMOIGNAGES ================= -->
+  <section class="section alt" id="temoignages">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker"><span data-lang="fr">Témoignages</span><span data-lang="en">Testimonials</span></span>
+        <h2><span data-lang="fr">Ils ont transformé leur environnement de travail avec Bloom Consulting</span><span data-lang="en">Hear from leaders who’ve transformed their workplace with Bloom Consulting</span></h2>
+      </div>
+      <div class="quotes">
+        <blockquote class="quote">
+          <p data-lang="fr">J’ai désormais une vision claire à partager avec mon équipe — et grâce à cette clarté, elle comprend la direction à suivre.</p>
+          <p data-lang="en">I now have a clear vision to share with my team — and with that clarity, they understand the direction.</p>
+          <footer><span data-lang="fr">Responsable senior, département Environnement</span><span data-lang="en">Senior Manager, Environment Dept</span></footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p data-lang="fr">Depuis l’adoption de l’Agile, 100 % de l’équipe estime que la visibilité, la transparence et la collaboration se sont nettement améliorées.</p>
+          <p data-lang="en">Since adopting Agile, 100% of the team say visibility, transparency and collaboration have improved significantly.</p>
+          <footer><span data-lang="fr">Responsable des opérations</span><span data-lang="en">Operations Lead</span></footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p data-lang="fr">Je sens mon évolution en tant que leader-coach — je suis en bonne voie pour devenir vraiment inspirant pour mon équipe.</p>
+          <p data-lang="en">I feel my evolution as a coaching leader — I’m on the path to becoming truly inspiring for my team.</p>
+          <footer><span data-lang="fr">Chef de département</span><span data-lang="en">Department Head</span></footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p data-lang="fr">Quand j’explique clairement ma vision et que je la porte avec constance, je vois désormais l’équipe s’aligner derrière elle.</p>
+          <p data-lang="en">When I explain my vision clearly and support it consistently, I now see the team align behind it.</p>
+          <footer><span data-lang="fr">Directeur de projet</span><span data-lang="en">Project Director</span></footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p data-lang="fr">Grâce à l’Agile et à l’IA, notre environnement de travail n’est plus seulement productif — il favorise aussi le bien-être de l’équipe.</p>
+          <p data-lang="en">Thanks to Agile and AI, our work environment is now not just productive — it supports team well-being as well.</p>
+          <footer><span data-lang="fr">Chef d’équipe</span><span data-lang="en">Team Leader</span></footer>
+        </blockquote>
+      </div>
+
+      <!-- Logos : déposez les fichiers dans le dossier images/ (voir README). Un logo absent est simplement masqué. -->
+      <div id="logos-block">
+        <p class="logos-caption"><span data-lang="fr">Références &amp; partenaires</span><span data-lang="en">References &amp; partners</span></p>
+        <div class="logos">
+          <img src="images/pnp.png" alt="P&amp;P Link">
+          <img src="images/ge.jpg" alt="General Electric">
+          <img src="images/cap-biz.png" alt="CAP Business Océan Indien">
+          <img src="images/logo-miod.png" alt="Mauritius Institute of Directors">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= À PROPOS ================= -->
+  <section class="section" id="a-propos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker"><span data-lang="fr">À propos</span><span data-lang="en">About</span></span>
+        <h2><span data-lang="fr">À propos de Bloom Consulting</span><span data-lang="en">About Bloom Consulting</span></h2>
+      </div>
+      <div class="about-grid">
+        <div>
+          <h3 class="about-name">Sandya Thacoor Galland</h3>
+          <p class="about-role"><span data-lang="fr">Fondatrice &amp; directrice générale — Experte IT et coach en leadership</span><span data-lang="en">Founder &amp; Managing Director — IT Professional and Business Leadership Coach</span></p>
+          <p data-lang="fr">Pendant trois décennies chez General Electric, Sandya a été Global Operational Manager basée en Europe. Elle y a dirigé des équipes internationales d’opérations IT, piloté des programmes de transformation Agile et Lean, des projets d’internalisation et d’externalisation de helpdesk, des projets d’acquisition d’envergure représentant 3,2 milliards de dollars, ainsi que des transformations en conduite du changement et gestion des connaissances.</p>
+          <p data-lang="en">For three decades at General Electric, Sandya was a Global Operational Manager based in Europe. She led international IT operations teams and ran Agile and Lean transformation programs, Helpdesk insourcing and outsourcing initiatives, large-scale acquisition projects totalling $3.2 billion, and Change and Knowledge Management transformations.</p>
+          <p data-lang="fr">Aujourd’hui, Bloom Consulting accompagne les organisations vers une performance durable grâce à des programmes sur mesure, orientés résultats, qui combinent coaching en leadership, méthodes agiles, outils numériques d’IA et culture inclusive. L’intelligence émotionnelle, le développement du leadership et l’excellence opérationnelle sont au cœur de son approche : une transformation centrée sur l’humain, à l’impact mesurable.</p>
+          <p data-lang="en">Today, Bloom Consulting partners with organisations to achieve sustainable performance through tailored, results-driven programs combining leadership coaching, Agile methodologies, AI-powered digital tools and an inclusive culture. Emotional intelligence, leadership development and operational excellence are at the heart of her approach: human-centred transformation with measurable impact.</p>
+          <div class="stat-row">
+            <div class="stat"><b>30</b><span data-lang="fr">ans chez General Electric</span><span data-lang="en">years at General Electric</span></div>
+            <div class="stat"><b>20+</b><span data-lang="fr">ans au GE Women’s Network</span><span data-lang="en">years in GE Women’s Network</span></div>
+            <div class="stat"><b>FR · EN</b><span data-lang="fr">formations bilingues</span><span data-lang="en">bilingual delivery</span></div>
+          </div>
+        </div>
+        <div class="facts">
+          <div class="panel">
+            <h3><span data-lang="fr">Certifications</span><span data-lang="en">Certifications</span></h3>
+            <ul class="ticks" data-lang="fr">
+              <li>Coach professionnelle en leadership niveau 2, accréditée par l’International Coach Federation (ICF)</li>
+              <li>Certification Agile — APMG International</li>
+              <li>Microsoft Professional Certificate — Generative AI Productivity Skills</li>
+              <li>Six Sigma Green Belt</li>
+            </ul>
+            <ul class="ticks" data-lang="en">
+              <li>Level 2 Professional Leadership Coach, accredited by the International Coach Federation (ICF)</li>
+              <li>Agile certification — APMG International</li>
+              <li>Microsoft Professional Certificate — Generative AI Productivity Skills</li>
+              <li>Certified Six Sigma Green Belt</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3><span data-lang="fr">Engagement &amp; formation</span><span data-lang="en">Community &amp; education</span></h3>
+            <ul class="ticks" data-lang="fr">
+              <li>Plus de 20 ans au GE Women’s Network, organisatrice de programmes d’empowerment des femmes</li>
+              <li>Ateliers empowerment et diversité #IAmRemarkable depuis 2022</li>
+              <li>Diplôme d’ingénieur en informatique et télécommunications, Paris</li>
+              <li>Inscrite au Council of Professional Engineers (Maurice)</li>
+            </ul>
+            <ul class="ticks" data-lang="en">
+              <li>20+ years in the GE Women’s Network, organising women’s empowerment programs</li>
+              <li>#IAmRemarkable empowerment and diversity workshops since 2022</li>
+              <li>Engineering degree in IT &amp; Telecommunications, Paris</li>
+              <li>Registered with the Council of Professional Engineers, Mauritius</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></span>
+        <h2><span data-lang="fr">Réservez votre consultation gratuite</span><span data-lang="en">Book your free consultation</span></h2>
+        <p data-lang="fr">Une heure offerte, sans engagement, pour échanger sur le coaching, l’Agile, l’IA ou les ateliers inclusifs, et explorer vos objectifs.</p>
+        <p data-lang="en">A complimentary one-hour consultation, with no obligation, to discuss Coaching, Agile, AI or Inclusive workshops and explore your goals.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3><span data-lang="fr">Écrivez-nous avec vos disponibilités</span><span data-lang="en">Email us with your available slots</span></h3>
+          <p data-lang="fr">Sandya Thacoor Galland — consultante et formatrice</p>
+          <p data-lang="en">Sandya Thacoor Galland — consultant and trainer</p>
+          <p class="email-line">bloomconsulting.info@gmail.com</p>
+          <a class="btn btn-yellow" id="mail-btn" href="mailto:bloomconsulting.info@gmail.com?subject=Consultation%20gratuite%20-%20Bloom%20Consulting"><span data-lang="fr">Envoyer un e-mail</span><span data-lang="en">Send an email</span></a>
+          <div class="chips">
+            <span data-lang="fr">En ligne</span><span data-lang="en">Online</span>
+            <span data-lang="fr">Sur site</span><span data-lang="en">On-site</span>
+            <span data-lang="fr">Hybride</span><span data-lang="en">Hybrid</span>
+            <span>Français · English</span>
+          </div>
+        </div>
+        <div class="contact-card bonus">
+          <span class="tag"><span data-lang="fr">Offert</span><span data-lang="en">Bonus</span></span>
+          <h3><span data-lang="fr">Un atelier d’empowerment des femmes</span><span data-lang="en">A women’s empowerment workshop</span></h3>
+          <p data-lang="fr">Pour toute formation réservée, un atelier en ligne d’1 h 30 sur l’empowerment des femmes, pour 12 participantes, est offert.</p>
+          <p data-lang="en">With every training booked, enjoy a free 1.5-hour online women’s empowerment workshop for 12 participants.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Bloom Consulting — Sandya Thacoor Galland</span>
+    <span><a href="mailto:bloomconsulting.info@gmail.com">bloomconsulting.info@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+/* Changement de langue FR / EN.
+   Ordre de priorité : ?lang=en dans l'adresse > choix mémorisé > langue du navigateur. */
+(function () {
+  var META = {
+    fr: {
+      title: "Bloom Consulting — Coaching en leadership, Agile, IA & culture inclusive",
+      desc: "Bloom Consulting : coaching en leadership certifié ICF, formations Agile, IA générative et culture inclusive. En ligne, sur site ou hybride, en français et en anglais.",
+      subject: "Consultation gratuite - Bloom Consulting"
+    },
+    en: {
+      title: "Bloom Consulting — Leadership Coaching, Agile, AI & Inclusive Culture",
+      desc: "Bloom Consulting: ICF-accredited leadership coaching, Agile, Generative AI and inclusive culture training. Online, on-site or hybrid, in English and French.",
+      subject: "Free consultation - Bloom Consulting"
+    }
+  };
+  var root = document.documentElement;
+  var EMAIL = "bloomconsulting.info@gmail.com";
+
+  function store(lang) { try { localStorage.setItem("bloom-lang", lang); } catch (e) {} }
+  function stored() { try { return localStorage.getItem("bloom-lang"); } catch (e) { return null; } }
+
+  function apply(lang) {
+    if (!META[lang]) lang = "fr";
+    root.setAttribute("data-ui-lang", lang);
+    root.lang = lang;
+    document.title = META[lang].title;
+    var d = document.querySelector('meta[name="description"]');
+    if (d) d.setAttribute("content", META[lang].desc);
+    var mail = document.getElementById("mail-btn");
+    if (mail) mail.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(META[lang].subject);
+    var btns = document.querySelectorAll("[data-set-lang]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-set-lang") === lang ? "true" : "false");
+    }
+  }
+
+  var fromUrl = new URLSearchParams(location.search).get("lang");
+  var browser = (navigator.language || "fr").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+  apply(fromUrl || stored() || browser);
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-set-lang]");
+    if (!b) return;
+    var lang = b.getAttribute("data-set-lang");
+    apply(lang); store(lang);
+  });
+
+  /* Logos : on masque ceux qui ne sont pas (encore) dans le dossier images/ */
+  var imgs = document.querySelectorAll("#logos-block img");
+  var block = document.getElementById("logos-block");
+  function check() {
+    var visible = 0;
+    for (var i = 0; i < imgs.length; i++) if (imgs[i].style.display !== "none") visible++;
+    block.style.display = visible ? "" : "none";
+  }
+  for (var i = 0; i < imgs.length; i++) {
+    imgs[i].addEventListener("error", function () { this.style.display = "none"; check(); });
+    if (imgs[i].complete && imgs[i].naturalWidth === 0) imgs[i].style.display = "none";
+  }
+  check();
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
