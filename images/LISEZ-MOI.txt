@@ -1,8 +1,0 @@
-Déposez ici les logos des références (téléchargés depuis la médiathèque WordPress) avec exactement ces noms :
-
-  pnp.png        (P&P Link)
-  ge.jpg         (General Electric)
-  cap-biz.png    (CAP Business Océan Indien)
-  logo-miod.png  (Mauritius Institute of Directors)
-
-Tant qu'un fichier manque, son logo est simplement masqué sur le site.
