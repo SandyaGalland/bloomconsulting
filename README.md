@@ -1,13 +1,13 @@
 # Bloom Consulting — site web
 
-Site vitrine bilingue (français / anglais) de Bloom Consulting, en HTML et CSS simples.
+Site vitrine trilingue (français / anglais / espagnol) de Bloom Consulting, en HTML et CSS simples.
 Pas de WordPress, pas de base de données, pas d’extensions à mettre à jour : un seul fichier, `index.html`, hébergé gratuitement par GitHub Pages.
 
 ## Contenu du dépôt
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Tout le site : textes FR + EN, mise en page, bouton de langue |
+| `index.html` | Tout le site : textes FR + EN + ES, mise en page, boutons de langue |
 | `images/` | Logos des références (à déposer, voir `images/LISEZ-MOI.txt`) |
 
 ## Mettre le site en ligne (une seule fois)
@@ -20,12 +20,13 @@ Pas de WordPress, pas de base de données, pas d’extensions à mettre à jour 
 ## Modifier un texte
 
 1. Sur GitHub, ouvrir `index.html` et cliquer sur le crayon ✏️ (« Edit this file »).
-2. Chercher le texte avec Ctrl+F. Chaque texte existe en deux versions côte à côte :
+2. Chercher le texte avec Ctrl+F. Chaque texte existe en trois versions côte à côte :
    ```html
    <p data-lang="fr">Texte en français…</p>
    <p data-lang="en">English text…</p>
+   <p data-lang="es">Texto en español…</p>
    ```
-   Modifier les deux pour garder les langues cohérentes.
+   Modifier les trois pour garder les langues cohérentes.
 3. Cliquer sur **Commit changes**. Le site est mis à jour en une à deux minutes.
 
 ## Ajouter les logos des références
@@ -37,6 +38,7 @@ Noms attendus : `pnp.png`, `ge.jpg`, `cap-biz.png`, `logo-miod.png`. Un logo abs
 
 - Français : `…/bloomconsulting/?lang=fr`
 - Anglais : `…/bloomconsulting/?lang=en`
+- Espagnol : `…/bloomconsulting/?lang=es`
 
 Sans paramètre, le site s’affiche dans la langue du navigateur du visiteur, puis retient son choix.
 
